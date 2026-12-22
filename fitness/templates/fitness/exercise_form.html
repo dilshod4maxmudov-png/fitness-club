@@ -1,0 +1,22 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yangi mashq qo'shish</title>
+</head>
+<body>
+
+    <h1>Yangi mashq qo'shish</h1>
+
+    <form method="POST" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Yuborish</button>
+    </form>
+
+</body>
+</html>

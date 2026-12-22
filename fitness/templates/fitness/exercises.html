@@ -1,0 +1,105 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Club</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="{% static 'fitness.png' %}" alt="Fitness logo">
+            <h2>FITNESS CLUB</h2>
+        </div>
+
+        <div class="user">
+            <span>Salom, {{ user.username }}!</span>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Chiqish</button>
+            </form>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <h1>Kuchli tana. Sog‘lom hayot.</h1>
+            <p>Maqsadlaring sari birgalikda harakat qilamiz.</p>
+        </section>
+
+        <section class="media">
+
+            <div class="media-card">
+                <img src="{% static 'photo.jpg' %}" alt="Fitness rasmi">
+            </div>
+
+            <div class="media-card">
+                <video controls>
+                    <source src="{% static 'video.mp4' %}" type="video/mp4">
+                </video>
+            </div>
+
+        </section>
+
+        <div class="section-title">
+            <h2>Fitness mashqlari</h2>
+
+            <a class="add-button" href="{% url 'exercise_create' %}">
+                + Yangi mashq
+            </a>
+        </div>
+
+        <nav>
+            <a href="{% url 'exercises' %}">Function-based view</a>
+            <a href="{% url 'exercises_class' %}">Class-based view</a>
+        </nav>
+
+        <div class="exercise-list">
+
+            {% for exercise in exercises %}
+
+                <a class="exercise-card"
+                   href="{% url 'exercise_detail' exercise.pk %}">
+
+                    <h3>{{ exercise.name }}</h3>
+
+                    <p>Davomiyligi: {{ exercise.duration }} daqiqa</p>
+
+                    <p>Kaloriya: {{ exercise.calories }} kcal</p>
+
+                    <span class="category">
+                        {{ exercise.category.name }}
+                    </span>
+
+                </a>
+
+            {% empty %}
+
+                <p>Hozircha mashqlar yo‘q.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>HAMKORIMIZ</p>
+
+        <img src="{% static 'JDU-01.png' %}" alt="JDU logo">
+
+        <h3>Japan Digital University</h3>
+
+        <p>© 2026 Fitness Club</p>
+    </footer>
+
+</body>
+</html>
+

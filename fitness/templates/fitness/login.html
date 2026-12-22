@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <h1>Akkauntga kirish</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Kirish</button>
+    </form>
+
+    <p>Akkauntingiz yo'qmi?</p>
+    <a href="{% url 'register' %}">Ro'yxatdan o'tish</a>
+
+</body>
+</html>

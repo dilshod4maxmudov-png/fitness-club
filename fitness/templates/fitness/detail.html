@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ exercise.name }}</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <h1>{{ exercise.name }}</h1>
+
+    {% if exercise.image %}
+    <img src="{{ exercise.image.url }}" alt="{{ exercise.name }}" width="300">
+    {% endif %}
+
+    <p>Davomiyligi: {{ exercise.duration }} daqiqa</p>
+
+    <p>Kaloriya: {{ exercise.calories }}</p>
+
+    <p>
+        Kategoriya:
+        {% if exercise.category %}
+            {{ exercise.category.name }}
+        {% else %}
+            Kategoriya belgilanmagan
+        {% endif %}
+    </p>
+
+    <a href="{% url 'exercises' %}">Orqaga qaytish</a>
+</body>
+</html>
